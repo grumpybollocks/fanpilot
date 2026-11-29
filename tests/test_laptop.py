@@ -130,6 +130,16 @@ class LaptopBanner(Machine):
         finally:
             w.banner.deleteLater()
 
+    def test_empty_fan_editor_has_no_blank_choice(self):
+        """With no fan to load, the first mode button showed no text at all (its label was only set by load())."""
+        from fanpilot.gui import FanEditor
+        e = FanEditor()
+        try:
+            self.assertEqual([rb.text() for rb in (e.rb_auto, e.rb_fixed, e.rb_curve)],
+                             ["Automatic", "Fixed speed", "Temperature curve"])
+        finally:
+            e.deleteLater()
+
 
 if __name__ == "__main__":
     unittest.main()

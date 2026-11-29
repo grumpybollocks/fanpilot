@@ -713,7 +713,7 @@ class FanEditor(QWidget):
         mode_box = QGroupBox("How should this fan be controlled?")
         ml = QHBoxLayout(mode_box)             # one row: three stacked radio buttons cost ~80 px of height
         self.mode_group = QButtonGroup(self)
-        self.rb_auto = QRadioButton()
+        self.rb_auto = QRadioButton("Automatic")      # load() names who decides (BIOS / graphics card)
         self.rb_fixed = QRadioButton("Fixed speed")
         self.rb_fixed.setToolTip("Always the same speed")
         self.rb_curve = QRadioButton("Temperature curve")

@@ -7,6 +7,8 @@
   the hints say plainly that the laptop's own controller runs its fans and FanPilot shows readings only. Before,
   a laptop was told to run `sensors-detect` (and an ASUS, Gigabyte or MSI laptop got desktop driver advice).
   `fanpilotctl report` now includes the chassis type. Found on a Lenovo V15 G4 IRU (test machine added).
+* On a PC with no controllable fan, the (greyed) fan settings no longer show a choice without a name: it
+  reads *Automatic*.
 
 ## 1.0.1
 
