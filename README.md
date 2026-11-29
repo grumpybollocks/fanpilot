@@ -11,7 +11,7 @@
 ![Platform](https://img.shields.io/badge/platform-Linux-1d99f3)
 [![CI](https://github.com/grumpybollocks/fanpilot/actions/workflows/ci.yml/badge.svg)](https://github.com/grumpybollocks/fanpilot/actions/workflows/ci.yml)
 
-**[⬇ Download FanPilot 1.0.1](https://github.com/grumpybollocks/fanpilot/releases/latest)** · [How to install](#download-and-install) · [Website](https://grumpybollocks.github.io/fanpilot/)
+**[⬇ Download FanPilot 1.0.2](https://github.com/grumpybollocks/fanpilot/releases/latest)** · [How to install](#download-and-install) · [Website](https://grumpybollocks.github.io/fanpilot/)
 
 <img src="docs/images/fans-curve.png" width="860" alt="FanPilot main window: CPU fan curve editor">
 
@@ -102,19 +102,19 @@ you tell FanPilot which one the CPU fan is.
 
 ## Download and install
 
-**Download FanPilot 1.0.1:** [latest release page](https://github.com/grumpybollocks/fanpilot/releases/latest) ·
-[.deb (Debian/Ubuntu)](https://github.com/grumpybollocks/fanpilot/releases/download/v1.0.1/fanpilot_1.0.1_all.deb) ·
-[.rpm (Fedora)](https://github.com/grumpybollocks/fanpilot/releases/download/v1.0.1/fanpilot-1.0.1-1.noarch.rpm) ·
-[source .tar.gz](https://github.com/grumpybollocks/fanpilot/archive/refs/tags/v1.0.1.tar.gz) ·
-[SHA256SUMS](https://github.com/grumpybollocks/fanpilot/releases/download/v1.0.1/SHA256SUMS)
+**Download FanPilot 1.0.2:** [latest release page](https://github.com/grumpybollocks/fanpilot/releases/latest) ·
+[.deb (Debian/Ubuntu)](https://github.com/grumpybollocks/fanpilot/releases/download/v1.0.2/fanpilot_1.0.2_all.deb) ·
+[.rpm (Fedora)](https://github.com/grumpybollocks/fanpilot/releases/download/v1.0.2/fanpilot-1.0.2-1.noarch.rpm) ·
+[source .tar.gz](https://github.com/grumpybollocks/fanpilot/archive/refs/tags/v1.0.2.tar.gz) ·
+[SHA256SUMS](https://github.com/grumpybollocks/fanpilot/releases/download/v1.0.2/SHA256SUMS)
 
 Needs Linux with systemd and Python 3.10 or newer; the desktop app also needs PySide6 (installed for you below).
 
 ### Debian 13+, Ubuntu 24.10+
 
 ```bash
-wget https://github.com/grumpybollocks/fanpilot/releases/download/v1.0.1/fanpilot_1.0.1_all.deb
-sudo apt install ./fanpilot_1.0.1_all.deb      # also installs PySide6 for the app
+wget https://github.com/grumpybollocks/fanpilot/releases/download/v1.0.2/fanpilot_1.0.2_all.deb
+sudo apt install ./fanpilot_1.0.2_all.deb      # also installs PySide6 for the app
 sudo usermod -aG fanpilot $USER                # lets you change settings: log out and back in once
 sudo systemctl enable --now fanpilotd          # start the service now and at every boot
 ```
@@ -122,7 +122,7 @@ sudo systemctl enable --now fanpilotd          # start the service now and at ev
 ### Fedora 43+
 
 ```bash
-sudo dnf install https://github.com/grumpybollocks/fanpilot/releases/download/v1.0.1/fanpilot-1.0.1-1.noarch.rpm
+sudo dnf install https://github.com/grumpybollocks/fanpilot/releases/download/v1.0.2/fanpilot-1.0.2-1.noarch.rpm
 sudo usermod -aG fanpilot $USER                # then log out and back in once
 sudo systemctl enable --now fanpilotd
 ```
@@ -205,7 +205,7 @@ FanPilot treats "a fan stopped when it shouldn't have" as the worst possible bug
 ### Verified on the reference machine
 
 The reference machine is a Gigabyte B550M AORUS ELITE (ITE IT8688E fan chip) with an AMD Radeon RX 9060 XT.
-The current version is 1.0.1; each result below lists the version it was measured with.
+The current version is 1.0.2; each result below lists the version it was measured with.
 The self-test repeats the core checks on any PC.
 
 | Check | Version | Result |
@@ -224,7 +224,8 @@ The self-test repeats the core checks on any PC.
 
 | Machine | Version | Result |
 |---|---|---|
-| ASUS TUF GAMING X570-PLUS (Nuvoton NCT6798, not in the board database), Ryzen 7 5700X3D, RX 9070 XT, kernel 7.2.9 | 1.0.0 | In-app self-test 7 / 7 passed; Map my fans: headers 1, 2, 3, 5 drive their own tachometers, 4, 6, 7 empty; every header back in its original BIOS mode afterwards (Smart Fan IV, header 7 full speed); GPU firmware curve applied (card range 30–100 %); found the three fixes listed under *Unreleased* in the changelog |
+| ASUS TUF GAMING X570-PLUS (Nuvoton NCT6798, not in the board database), Ryzen 7 5700X3D, RX 9070 XT, kernel 7.2.9 | 1.0.0 | In-app self-test 7 / 7 passed; Map my fans: headers 1, 2, 3, 5 drive their own tachometers, 4, 6, 7 empty; every header back in its original BIOS mode afterwards (Smart Fan IV, header 7 full speed); GPU firmware curve applied (card range 30–100 %); found the three fixes listed under *1.0.1* in the changelog |
+| Lenovo V15 G4 IRU laptop (83A1, Core i5-13420H; no fan FanPilot can control), kernel 7.3.4 | 1.0.2 | Recognised as a laptop: readings only (12 sensors), self-test 1 passed / 0 failed (fan chip check skipped: the laptop's own controller runs its fans); CPU above the emergency limit gives one info line, no false "fans 100 %"; found the fixes listed under *1.0.2* in the changelog |
 
 `sudo scripts/selftest.sh` (about 90 s) is a fuller version with a real SIGKILL crash test; it runs on the
 reference board only and points to `fanpilotctl selftest` elsewhere.
