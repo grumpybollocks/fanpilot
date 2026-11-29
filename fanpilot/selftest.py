@@ -52,9 +52,13 @@ class SelfTest:
         # 1. hardware and sensors
         self.step = "Checking hardware"
         from .hw import diagnose
-        self._add("Motherboard fan chip", bool(d.hw.board_chip),
-                  ", ".join(d.hw.board_chips) if d.hw.board_chips else
-                  "not found: " + (diagnose(d.hw, d.root) or ["see docs/SETUP.md"])[0])
+        if not d.hw.board_chips and d.hw.laptop:   # the laptop's own controller runs its fans: not a failure
+            self._add("Motherboard fan chip", None, "none: this is a laptop, its own controller runs the fans "
+                                                    "(FanPilot shows readings only)")
+        else:
+            self._add("Motherboard fan chip", bool(d.hw.board_chip),
+                      ", ".join(d.hw.board_chips) if d.hw.board_chips else
+                      "not found: " + (diagnose(d.hw, d.root) or ["see docs/SETUP.md"])[0])
         gpu = next((f for f in d.hw.fans.values() if isinstance(f, GpuFan)), None)   # first AMD firmware-curve card
         if isinstance(gpu, GpuFan):
             self._add("Graphics card fan interface", True, "firmware fan curve available")
