@@ -1700,7 +1700,12 @@ class MainWindow(QMainWindow):
 
     def _update_banner(self):
         st = self.status
-        if st["critical"]:
+        if st["critical"] and not st["fans"]:       # nothing to speed up (a laptop): say what is hot, claim nothing
+            cpu = next((s["value"] for s in st.get("sensors", []) if s["id"] == st.get("cpu_sensor")), None)
+            self._banner("info", "<b>Hot.</b> " + (f"CPU {cpu:.1f} °C, " if cpu is not None else "")
+                         + "above the emergency limit. There is no fan here FanPilot can speed up"
+                         + (": the laptop's own controller runs its fans." if st.get("laptop") else "."))
+        elif st["critical"]:
             self._banner("error", "<b>Critical temperature.</b> All motherboard fans are running at full speed.")
         elif st.get("version") != __version__:
             self._banner("warn", f"<b>Updated:</b> this window is FanPilot {__version__} but the service is still "

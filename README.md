@@ -167,7 +167,7 @@ fanpilotctl status                      # fans and temperatures
 fanpilotctl sensors [-w]                # every reading, grouped like the Sensors tab (-w: refresh every second)
 fanpilotctl config > my-fans.json       # print the current config as JSON (backup)
 fanpilotctl set <fan> auto|fixed|curve [value]   # e.g. fixed 45, or curve 40:30,60:45,80:100
-fanpilotctl calibrate [<fan>] [--stop]  # measure a motherboard fan's stop/start speed
+fanpilotctl calibrate <fan> | --stop     # measure a motherboard fan's stop/start speed (--stop: end it)
 fanpilotctl events                      # recent events
 fanpilotctl map [--stop] [--forget]     # find which header drives which fan (about 15 s per header)
 fanpilotctl report                      # anonymised hardware report (JSON) for bug reports; no root needed

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+* **Emergency messages say only what is true:** they name the readings that exist (no more "GPU None °C"), and on
+  a PC with no fan FanPilot can control (a laptop) a hot or unreadable CPU is one info line that says so, instead
+  of a warning (and a tray pop-up each time) claiming "all board fans 100 %". The window's banner likewise.
+  Found on a laptop: 13 such warnings in an hour of load.
+* Deleting a built-in profile says it is built in. `fanpilotctl calibrate` usage in the README: a fan id or `--stop`.
 * **Laptops are recognised** (DMI chassis type portable/laptop/notebook/convertible/...): the self-test no
   longer reports the missing fan chip as a failure, and the window, `fanpilotctl status`, the service log and
   the hints say plainly that the laptop's own controller runs its fans and FanPilot shows readings only. Before,
