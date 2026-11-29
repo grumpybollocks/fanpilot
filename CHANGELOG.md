@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.2
 
 * **Emergency messages say only what is true:** they name the readings that exist (no more "GPU None °C"), and on
   a PC with no fan FanPilot can control (a laptop) a hot or unreadable CPU is one info line that says so, instead
