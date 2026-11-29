@@ -1086,6 +1086,7 @@ class Daemon:
             "version": __version__,
             "uptime": round(time.time() - self.started),
             "board_chip": self.hw.board_chip,
+            "laptop": self.hw.laptop,
             "critical": self.critical,
             "sensors": sensors,
             "fans": fans,
@@ -1398,7 +1399,9 @@ class Daemon:
         srv = self.serve()
         self.event("info", f"FanPilot {__version__} started: {len(self.hw.fans)} fans, "
                            f"{len(self.hw.sensors)} sensors, board chip {self.hw.board_chip or 'NOT FOUND'}")
-        if self.hw.board_chip is None:
+        if self.hw.board_chip is None and self.hw.laptop:
+            self.event("info", "This is a laptop: its own controller runs the fans; FanPilot shows readings only")
+        elif self.hw.board_chip is None:
             hints = diagnose(self.hw, self.root)
             self.event("warn", "No controllable motherboard fan chip found" + (f": {hints[0]}" if hints else ""))
         for kind in ("cpu", "gpu"):

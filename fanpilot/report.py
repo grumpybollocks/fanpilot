@@ -70,7 +70,8 @@ def build(root: str = "/") -> dict:
     rep = {"fanpilot_report": FORMAT, "date": time.strftime("%Y-%m-%d"),
            "kernel": os.uname().release if root == "/" else None,
            "dmi": {}, "cpu": None, "hwmon": [], "drm": [], "platform": [], "modules": [], "cmdline": []}
-    for k in ("board_vendor", "board_name", "board_version", "sys_vendor", "product_name", "bios_version"):
+    for k in ("board_vendor", "board_name", "board_version", "sys_vendor", "product_name", "bios_version",
+              "chassis_type"):
         v = _read(j("sys/class/dmi/id", k))
         if v is not None:
             rep["dmi"][k] = v.strip()

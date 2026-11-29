@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+* **Laptops are recognised** (DMI chassis type portable/laptop/notebook/convertible/...): the self-test no
+  longer reports the missing fan chip as a failure, and the window, `fanpilotctl status`, the service log and
+  the hints say plainly that the laptop's own controller runs its fans and FanPilot shows readings only. Before,
+  a laptop was told to run `sensors-detect` (and an ASUS, Gigabyte or MSI laptop got desktop driver advice).
+  `fanpilotctl report` now includes the chassis type. Found on a Lenovo V15 G4 IRU (test machine added).
+
 ## 1.0.1
 
 * **Emergency mode covers the graphics card too:** above a CPU or GPU emergency limit, an AMD RX 7000/9000

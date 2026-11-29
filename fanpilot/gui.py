@@ -1705,6 +1705,11 @@ class MainWindow(QMainWindow):
         elif st.get("version") != __version__:
             self._banner("warn", f"<b>Updated:</b> this window is FanPilot {__version__} but the service is still "
                                  f"{st.get('version')}. Restart it: <code>sudo systemctl restart fanpilotd</code>.")
+        elif not st["board_chip"] and st.get("laptop"):
+            self._banner("info", "<b>Laptop: FanPilot shows readings only.</b> The laptop's own controller runs "
+                                 "its fans" + (", and FanPilot controls the graphics card"
+                                               if any(f.get("kind") == "gpu" for f in st["fans"]) else "")
+                                 + ". For laptop fan control see thinkfan (ThinkPad) or nbfc-linux.")
         elif not st["board_chip"]:
             self._banner("warn", "<b>Motherboard fans can't be controlled.</b> No supported fan chip driver is "
                                  "loaded (or the board's chip is read-only), so FanPilot only shows readings"
