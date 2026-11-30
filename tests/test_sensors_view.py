@@ -170,6 +170,38 @@ class ReadingsTests(Base):
         self.assertIsNone(r["v:in2"]["value"])
         self.assertEqual(rd.groups["gpu"], "GPU")
 
+    def test_cpu_usage_is_the_last_second_however_rarely_asked(self):
+        """The Sensors list is built only on request, but 'CPU usage' must still be the last tick, not the
+        average since whoever asked last (one `fanpilotctl sensors` an hour later showed the hour's average,
+        and the first request showed nothing). Found on a laptop, 2026-11-30."""
+        build_extras(self.m)
+        d = self.daemon()
+        stat = f"{self.m.root}/proc/stat"
+        busy, idle = 100, 900
+        w(stat, f"cpu  {busy} 0 0 {idle} 0 0 0 0 0 0\n")
+        self.ticks(d)
+        self.assertTrue(d.status()["readings"])               # someone looked once
+        for _ in range(4):                                    # then four idle seconds nobody watched
+            idle += 100
+            w(stat, f"cpu  {busy} 0 0 {idle} 0 0 0 0 0 0\n")
+            self.ticks(d)
+        busy += 100                                           # and one fully busy second
+        w(stat, f"cpu  {busy} 0 0 {idle} 0 0 0 0 0 0\n")
+        self.ticks(d)
+        usage = {r["id"]: r for r in d.status()["readings"]}["cpu:usage"]["value"]
+        self.assertAlmostEqual(usage, 100.0, places=1)
+
+    def test_cpu_usage_on_the_first_request(self):
+        build_extras(self.m)
+        d = self.daemon()
+        stat = f"{self.m.root}/proc/stat"
+        w(stat, "cpu  100 0 0 900 0 0 0 0 0 0\n")
+        self.ticks(d)
+        w(stat, "cpu  150 0 0 950 0 0 0 0 0 0\n")
+        self.ticks(d)
+        usage = {r["id"]: r for r in d.status()["readings"]}["cpu:usage"]["value"]
+        self.assertAlmostEqual(usage, 50.0, places=1)
+
     def test_daemon_status_carries_readings(self):
         build_extras(self.m)
         d = self.daemon()

@@ -1105,6 +1105,10 @@ class Daemon:
                 broken.append(f"{fan.label}: {e}")
         self._tick_no += 1            # the Sensors view list is now stale; built on the next request
         try:
+            self.readings_src.sample_cpu()      # 'CPU usage' = this second, however rarely the list is asked
+        except Exception:  # noqa: BLE001 -- display only, never touches fan control
+            log.exception("reading CPU usage failed")
+        try:
             # snapshot for other programs (G510 LCD); tmpfs, so no disk writes
             export.write(os.path.join(self.run_dir, "sensors.tsv"), self.hw, self.temps, self.fan_status,
                          self.cfg.get("names"))

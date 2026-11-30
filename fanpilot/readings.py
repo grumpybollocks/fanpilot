@@ -80,6 +80,8 @@ class Readings:
         self.root = root
         self.hw = hw
         self._prev_stat = None
+        self._cpu_last: float | None = None    # set by sample_cpu() every daemon tick
+        self._cpu_sampled = False
         self.groups: dict[str, str] = {}
         self._crit: dict[str, float] = {}
         self._describe()
@@ -156,6 +158,12 @@ class Readings:
         return g
 
     # -- one tick ------------------------------------------------------------------------------
+    def sample_cpu(self) -> None:
+        """Called every daemon tick (one /proc/stat line, ~11 µs measured): 'CPU usage' is then the last
+        second even though the list itself is built only when someone asks."""
+        self._cpu_sampled = True
+        self._cpu_last = self._cpu_usage()
+
     def _cpu_usage(self) -> float | None:
         line = (_read(self._p("proc/stat")) or "").split("\n", 1)[0].split()
         if not line or line[0] != "cpu":
@@ -188,7 +196,7 @@ class Readings:
                 v = temps.get(sid)
                 add("cpu", "t:" + sid, s.label, "temp", v, v is not None and v >= cpu_limit)
                 used_sensors.add(sid)
-        add("cpu", "cpu:usage", "CPU usage", "usage", self._cpu_usage())
+        add("cpu", "cpu:usage", "CPU usage", "usage", self._cpu_last if self._cpu_sampled else self._cpu_usage())
         freqs = []
         base = self._p("sys/devices/system/cpu/cpufreq")
         try:
