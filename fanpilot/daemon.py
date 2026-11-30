@@ -1293,7 +1293,7 @@ class Daemon:
             if cmd == "hello":
                 return {"ok": True, "version": __version__, "can_write": writable}
             if cmd == "status":
-                # the app hidden in the tray asks without the Sensors view list (readings: false)
+                # fanpilotctl status, profile, ... show no Sensors view: they ask without its list (readings: false)
                 return {"ok": True, "status": self.status(req.get("readings", True) is not False),
                         "can_write": writable}
             if cmd == "get_config":
