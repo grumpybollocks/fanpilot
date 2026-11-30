@@ -62,7 +62,8 @@ Every fan starts on **Automatic**: nothing changes until you choose.
 6. Happy with it? *Settings → Save current settings as…* stores it as your own profile
    (switch profiles from the tray icon too).
 7. Graphics card: *Temperature curve* uses the GPU hotspot. Untick *zero RPM* under *Fine tuning* if
-   you want the fan to always spin.
+   you want the fan to always spin. RX 7000 / 9000: *Measure this fan…* (about 1½ minutes, PC idle) shows the
+   slowest the card's fan really runs, and below which setting it stops getting slower.
 
 ## Command line
 
@@ -72,6 +73,7 @@ fanpilotctl set it8688/pwm2 fixed 45
 fanpilotctl set it8688/pwm2 curve 40:30,60:45,75:70,85:100
 fanpilotctl set amdgpu/fan1 auto
 fanpilotctl calibrate it8688/pwm3          # stop it with: fanpilotctl calibrate --stop
+fanpilotctl calibrate amdgpu/fan1          # graphics card (RX 7000/9000): its lowest real speed
 fanpilotctl sensors -w                     # every reading, refreshed each second
 fanpilotctl identify it8688/pwm2           # slow 3 s, then full speed 3 s
 fanpilotctl profile list | apply Silent | save Night | delete Night
@@ -121,7 +123,9 @@ ASRock boards), Nuvoton `nct6687` (newer MSI boards, out-of-tree driver), Fintek
 * **Any other board** works generically: fans are called "Fan 1", "Fan 2"... (or the driver's label), and
   every motherboard fan gets the CPU fan's protection (never stops, never below 20 %) until you tell
   FanPilot which one is the CPU fan: use *Identify*, then right-click that fan → *This is a CPU fan*
-  (or `fanpilotctl cpu-fan <id>`). Right-click any fan or sensor to rename it.
+  (or `fanpilotctl cpu-fan <id>`). Right-click any fan or sensor to rename it. On a Nuvoton NCT6779 or
+  later, the Sensors view also shows the voltages the chip scales itself (CPU Vcore, 3.3 V, 3.3 V standby,
+  CMOS battery); the other voltage inputs depend on the board's wiring and stay hidden.
 * **Map my fans** (*Settings*, or `fanpilotctl map`): if speeds look wrong or a header shows a fan that
   isn't there, this finds which header drives which fan (about 15 s per header; no fan is stopped).
 * Send `fanpilotctl report` with any bug report: it is anonymised and becomes a test machine.

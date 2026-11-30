@@ -3,6 +3,16 @@
 Mistakes made while building and testing FanPilot, and the rule each one taught. Kept so the same
 mistake isn't made twice. Newest first.
 
+## First laptop (Lenovo V15 G4 IRU, Intel Core, no fan chip), 1.0.2, and merging it into this branch
+
+| What went wrong | Rule |
+|---|---|
+| On a laptop the self-test said FAIL "fan chip not found" and every hint said to run `sensors-detect`: no fan chip was taken to mean a missing driver. | Read the DMI chassis type before calling a missing fan chip a fault: a laptop's own controller runs its fans. |
+| Emergency messages printed "GPU None °C" and claimed "all board fans 100 %" on a PC with no fan FanPilot controls: 13 warnings in an hour of load. | A message names only readings that exist and actions that really happened. |
+| A test raised the CPU emergency limit with a top-level `cpu_temp`; the real key is `critical.cpu_temp`, so the test measured the default. | Take config keys from `fanpilot/config.py`, and check the service reports the value back before trusting a test. |
+| `sudo` dropped an environment switch (`DRY=1`, removed by `env_reset`), so a dry run ran for real. | Pass switches to root scripts as arguments, never as environment variables. |
+| Merging 1.0.2 into this branch, the one conflicting line (`fanpilotctl status`) had no test on either side. | After a merge, test the lines where both sides meet, and remove each side in turn to see the test fail. |
+
 ## Second real machine (ASUS TUF GAMING X570-PLUS, NCT6798, Ryzen 7 5700X3D, RX 9070 XT), 1.0.1 → next
 
 | What went wrong | Rule |
