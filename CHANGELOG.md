@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.3
 
 * **Sensors, any board with a Nuvoton chip (most ASUS, MSI, ASRock):** plain names for the chip's inputs, raw
   name kept in brackets (`TSI0_TEMP` → *CPU (AMD TSI 0)*, `SYSTIN` → *Motherboard (SYSTIN)*, `CPUTIN` → *CPU

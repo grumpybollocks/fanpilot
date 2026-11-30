@@ -31,8 +31,8 @@ chip. Undo everything: `--undo`.
 | Distribution | How |
 |---|---|
 | Arch, Manjaro, EndeavourOS | AUR package coming soon; until then the source install below. App: `sudo pacman -S pyside6` |
-| Debian 13+, Ubuntu 24.10+ | `sudo apt install ./fanpilot_1.0.2_all.deb` from the [latest release](https://github.com/grumpybollocks/fanpilot/releases/latest) |
-| Fedora 43+ | `sudo dnf install ./fanpilot-1.0.2-1.noarch.rpm` from the [latest release](https://github.com/grumpybollocks/fanpilot/releases/latest) |
+| Debian 13+, Ubuntu 24.10+ | `sudo apt install ./fanpilot_1.0.3_all.deb` from the [latest release](https://github.com/grumpybollocks/fanpilot/releases/latest) |
+| Fedora 43+ | `sudo dnf install ./fanpilot-1.0.3-1.noarch.rpm` from the [latest release](https://github.com/grumpybollocks/fanpilot/releases/latest) |
 | Ubuntu 24.04, Debian 12, anything else | from the source folder: `sudo ./install.sh --gui-venv --autostart` (the .deb installs there too, but those releases have no PySide6 package, so the app would not start) |
 
 After a **package** install: `sudo usermod -aG fanpilot $USER` (log out and in, so your user may change
