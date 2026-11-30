@@ -106,6 +106,45 @@ class DesktopWithoutChipUnchanged(Machine):
         self.assertFalse(discover(self.m.root).laptop)
 
 
+class CtlStatusLine(Machine):
+    """`fanpilotctl status` first line, through a running service. Both halves of one merge (1.0.2 + sensor names,
+    2026-11-30) meet on this line: the laptop wording (1.0.2) and asking without the Sensors list (readings=False)."""
+    def run_ctl(self, report_):
+        import io
+        import threading
+        import time
+        from contextlib import redirect_stdout
+        from fanpilot import ctl
+        self.load(report_)
+        d = self.daemon({"allowed_uids": [os.getuid()]})
+        asked = []
+        real = d.status
+        d.status = lambda readings=True: (asked.append(readings), real(readings))[1]
+        t = threading.Thread(target=d.run, daemon=True)
+        t.start()
+        self.addCleanup(lambda: (d.stop_event.set(), t.join(5)))
+        sock = os.path.join(self.run_dir, "s.sock")
+        for _ in range(100):
+            if os.path.exists(sock):
+                break
+            time.sleep(0.05)
+        out = io.StringIO()
+        with redirect_stdout(out):
+            self.assertEqual(ctl.main(["--socket", sock, "status"]), 0)
+        return out.getvalue().splitlines()[0], asked
+
+    def test_laptop(self):
+        line, asked = self.run_ctl(lenovo())
+        self.assertIn("board chip: none (laptop)", line)
+        self.assertEqual(asked, [False])            # status alone does not build the Sensors view list
+
+    def test_desktop_without_chip(self):
+        r = boards.readonly_board()
+        r["dmi"] = dict(r["dmi"], chassis_type="3")
+        line, _ = self.run_ctl(r)
+        self.assertIn("board chip: not found", line)
+
+
 @needs_qt
 class LaptopBanner(Machine):
     def setUp(self):

@@ -60,7 +60,7 @@ card's firmware whenever it stops, crashes or is killed. A fresh install changes
 | **Profiles** | Silent / Balanced / Performance built in, plus your own. One click in the app, the tray or the CLI |
 | **GPU curve in firmware** | AMD RX 7000 / 9000: the card runs the curve itself (no polling); when FanPilot stops, the card goes back to its own control. Zero-RPM optional |
 | **Identify** | Runs one header slow for 3 s, then at full speed for 3 s, so you can see or hear which physical fan it is |
-| **Measure (calibration)** | Finds each fan's stop/start speed and suggests a safe minimum |
+| **Measure (calibration)** | Finds each fan's stop/start speed and suggests a safe minimum; on an RX 7000 / 9000 card, the slowest its fan really runs |
 | **Map my fans** | Finds which header drives which fan and hides headers with nothing connected |
 | **Self-test** | *Settings → Run self-test* (or `fanpilotctl selftest`, about 45 s, no password): ✔/✖ for the chip, sensors, speed control, crash recovery and the GPU curve |
 | **Stall warning** | A fan that stops while it should be spinning triggers a desktop notification while the app or its tray icon runs |
@@ -167,7 +167,7 @@ fanpilotctl status                      # fans and temperatures
 fanpilotctl sensors [-w]                # every reading, grouped like the Sensors tab (-w: refresh every second)
 fanpilotctl config > my-fans.json       # print the current config as JSON (backup)
 fanpilotctl set <fan> auto|fixed|curve [value]   # e.g. fixed 45, or curve 40:30,60:45,80:100
-fanpilotctl calibrate <fan> | --stop     # measure a motherboard fan's stop/start speed (--stop: end it)
+fanpilotctl calibrate <fan> | --stop     # measure a fan's stop/start speed, or a graphics card fan's lowest speed (--stop: end it)
 fanpilotctl events                      # recent events
 fanpilotctl map [--stop] [--forget]     # find which header drives which fan (about 15 s per header)
 fanpilotctl report                      # anonymised hardware report (JSON) for bug reports; no root needed
