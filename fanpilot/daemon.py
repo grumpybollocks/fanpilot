@@ -378,7 +378,10 @@ class GpuCalibration:
         if self.state != "running":
             return
         t = self._gpu_temp()                  # every tick, not only between steps
-        if t is not None and t >= GPU_CAL_ABORT:
+        if t is None:                         # the 85 °C check can't work blind (like the CPU check)
+            self.abort("Stopped: the graphics card's temperature can't be read")
+            return
+        if t >= GPU_CAL_ABORT:
             self.abort(f"Stopped: graphics card at {t:.0f} °C")
             return
         if now < self.next_at:
@@ -1454,6 +1457,10 @@ class Daemon:
                 if cmd == "calibrate_cancel":
                     if self.calibration:
                         self.calibration.abort("Cancelled")
+                        if isinstance(self.calibration, GpuCalibration):
+                            # the tick restores only a measurement that ends inside it: the card's own
+                            # setting goes back on at the next tick
+                            self.gpu[self.calibration.fan.id].applied = None
                     return {"ok": True}
                 if cmd == "rename":
                     item, name = req.get("id"), req.get("name") or ""

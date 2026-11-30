@@ -10,8 +10,9 @@
   Board-wired inputs (+12V, +5V, ...) still need the board database: raw values would mislead.
 * **Graphics card: measure its lowest speed (new, RX 7000/9000):** *Measure this fan…* on the card holds a
   flat firmware curve at 100, 90, … down to the card's minimum (about 10 s each) and shows the slowest it
-  really runs (% and RPM), and below which setting the fan stops getting slower. Stops at 85 °C hotspot, on a
-  hot CPU or an emergency; the card's own setting comes back afterwards. Also `fanpilotctl calibrate amdgpu/fan1`.
+  really runs (% and RPM), and below which setting the fan stops getting slower. Stops at 85 °C hotspot, when the
+  card's temperature can't be read, on a hot CPU or an emergency; the card's own setting comes back afterwards,
+  also when the measurement is stopped by hand. Also `fanpilotctl calibrate amdgpu/fan1`.
 * **Lighter:** drive temperatures (NVMe, SATA `drivetemp`) are read every 10 s instead of every second (each
   read is a command to the drive: 0.6-7 ms per NVMe read was measured, 5 a second on a 3-SSD PC); the
   Sensors view list is built only when the app or `fanpilotctl sensors` asks for it; the app hidden in the

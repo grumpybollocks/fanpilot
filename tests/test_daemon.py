@@ -252,6 +252,40 @@ class CalibrationTests(Base):
         self.assertIsNone(self.gpu.committed, "on Automatic: handed back to the card's own control")
         self.assertNotIn("amdgpu/fan1", d.cfg.get("calibration", {}))
 
+    def test_gpu_measurement_stopped_by_hand_gives_the_curve_back(self):
+        """Stop (app button, `fanpilotctl calibrate --stop`) ends the measurement from a request, not from a tick;
+        the card kept the measurement's flat curve until the 30 s check called it 'changed outside FanPilot'
+        (found by review, 2026-11-30)."""
+        d = self.daemon({"fans": {"amdgpu/fan1": {"mode": "curve", "curve": [[40, 30], [80, 80]], "zero_rpm": True}},
+                         "allowed_uids": [0]})
+        self.ticks(d, 2)
+        before = list(self.gpu.committed)
+        self.assertTrue(d.handle({"cmd": "calibrate", "fan": "amdgpu/fan1"}, 0)["ok"])
+        for _ in range(25):
+            self._gpu_physics(d)
+            self.ticks(d)
+        self.assertNotEqual(self.gpu.committed, before, "measuring: a flat curve on the card")
+        self.assertTrue(d.handle({"cmd": "calibrate_cancel"}, 0)["ok"])
+        self.ticks(d, 2)
+        self.assertEqual(self.gpu.committed, before, "the user's own curve is back on the card at once")
+        self.assertFalse(any("outside FanPilot" in e["msg"] for e in d.events), list(d.events))
+
+    def test_gpu_measurement_stops_when_the_card_temperature_is_unreadable(self):
+        """The 85 °C check can't work without a reading: stop, like the CPU check does on an unreadable CPU."""
+        d = self.daemon({"allowed_uids": [0]})
+        self.ticks(d, 2)
+        self.assertTrue(d.handle({"cmd": "calibrate", "fan": "amdgpu/fan1"}, 0)["ok"])
+        for _ in range(15):
+            self._gpu_physics(d)
+            self.ticks(d)
+        self.assertEqual(d.calibration.state, "running")
+        with open(d.hw.sensors[d.own_sensor("amdgpu/fan1")].path, "w") as f:
+            f.write("")                      # the driver answers but gives no number (removing the file
+                                             # would make FanPilot watch the edge sensor instead)
+        self.ticks(d, 2)
+        self.assertEqual(d.calibration.state, "aborted")
+        self.assertIn("can't be read", d.calibration.message)
+
     def test_finds_stop_and_start(self):
         d = self.daemon()
         resp = d.handle({"cmd": "calibrate", "fan": "it8688/pwm2"}, 0)
