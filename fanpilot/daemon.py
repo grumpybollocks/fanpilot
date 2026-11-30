@@ -694,12 +694,25 @@ class Daemon:
         # leave only on real readings: an unreadable sensor while critical keeps it critical
         cool = ((cpu < c["cpu_temp"] - CRIT_RELEASE) if cpu is not None else not cpu_here) and \
                ((gpu < c["gpu_temp"] - CRIT_RELEASE) if gpu is not None else not gpu_here)
+        # Name only the readings that exist ("GPU None °C" was printed), and never claim fans that are not there:
+        # with no fan to control (a laptop) emergency mode has nothing to do, so it is said once, as info
+        # (warnings pop up from the tray). Found 2026-11-29: 13 such warnings in an hour on a laptop.
+        readings = ", ".join(f"{n} {v:.1f} °C" for n, v in (("CPU", cpu), ("GPU", gpu)) if v is not None)
+        nothing = not self.hw.fans
+        why_not = (": the laptop's own controller runs its fans" if self.hw.laptop else "")
         if blind and not self.critical:
             self.critical = True
-            self.event("error", "CPU temperature unreadable: all board fans 100 % until it reads again")
+            if nothing:
+                self.event("info", "CPU temperature unreadable; there is no fan here FanPilot can speed up" + why_not)
+            else:
+                self.event("error", "CPU temperature unreadable: all board fans 100 % until it reads again")
         elif hot and not self.critical:
             self.critical = True
-            self.event("warn", f"Critical temperature (CPU {cpu} °C, GPU {gpu} °C): all board fans 100 %")
+            if nothing:
+                self.event("info", f"Above the emergency limit ({readings}); there is no fan here FanPilot can "
+                                   "speed up" + why_not)
+            else:
+                self.event("warn", f"Critical temperature ({readings}): all board fans 100 %")
         elif self.critical and cool and not blind:
             self.critical = False
             self.event("info", "Temperatures back to normal, leaving critical mode")
@@ -1201,6 +1214,7 @@ class Daemon:
             "version": __version__,
             "uptime": round(time.time() - self.started),
             "board_chip": self.hw.board_chip,
+            "laptop": self.hw.laptop,
             "critical": self.critical,
             "sensors": sensors,
             "fans": fans,
@@ -1328,6 +1342,8 @@ class Daemon:
                     return {"ok": True, "config": self.set_config(cfg, uid)}
                 if cmd == "delete_profile":
                     name = req.get("name")
+                    if isinstance(name, str) and name.casefold() in {b.casefold() for b in presets.BUILTIN_PROFILES}:
+                        return {"ok": False, "error": f"'{name}' is built in and cannot be deleted"}
                     if name not in self.cfg["profiles"]:
                         return {"ok": False, "error": f"no saved profile named {name!r}"}
                     cfg = json.loads(json.dumps(self.cfg))
@@ -1528,7 +1544,9 @@ class Daemon:
         srv = self.serve()
         self.event("info", f"FanPilot {__version__} started: {len(self.hw.fans)} fans, "
                            f"{len(self.hw.sensors)} sensors, board chip {self.hw.board_chip or 'NOT FOUND'}")
-        if self.hw.board_chip is None:
+        if self.hw.board_chip is None and self.hw.laptop:
+            self.event("info", "This is a laptop: its own controller runs the fans; FanPilot shows readings only")
+        elif self.hw.board_chip is None:
             hints = diagnose(self.hw, self.root)
             self.event("warn", "No controllable motherboard fan chip found" + (f": {hints[0]}" if hints else ""))
         for kind in ("cpu", "gpu"):

@@ -77,7 +77,7 @@ def main(argv=None) -> int:
     try:
         if a.cmd == "status":
             st = cl.call("status", readings=False)["status"]
-            print(f"FanPilot {st['version']}  board chip: {st['board_chip'] or 'not found'}"
+            print(f"FanPilot {st['version']}  board chip: {st['board_chip'] or ('none (laptop)' if st.get('laptop') else 'not found')}"
                   f"  profile: {st.get('active_profile') or 'custom'}"
                   f"{'  ** CRITICAL **' if st['critical'] else ''}")
             for h in st.get("diagnosis") or []:

@@ -117,7 +117,7 @@ footer { padding: 34px 0 50px; border-top: 1px solid var(--line); color: var(--m
     <span class="badge"><b>216</b> automated tests</span>
   </div>
   <div class="cta">
-    <a class="btn primary" href="https://github.com/grumpybollocks/fanpilot/releases/latest">⬇ Download 1.0.1</a>
+    <a class="btn primary" href="https://github.com/grumpybollocks/fanpilot/releases/latest">⬇ Download 1.0.2</a>
     <a class="btn" href="#install">How to install</a>
     <a class="btn" href="#hardware">Supported hardware</a>
     <a class="btn" href="https://github.com/grumpybollocks/fanpilot">Source on GitHub</a>
@@ -245,22 +245,22 @@ footer { padding: 34px 0 50px; border-top: 1px solid var(--line); color: var(--m
   <div class="steps">
     <div class="step"><div>
       <h4>Download</h4>
-      <p><a class="btn primary" href="https://github.com/grumpybollocks/fanpilot/releases/latest">⬇ FanPilot 1.0.1</a></p>
-      <p><a href="https://github.com/grumpybollocks/fanpilot/releases/download/v1.0.1/fanpilot_1.0.1_all.deb">.deb</a> (Debian/Ubuntu) ·
-        <a href="https://github.com/grumpybollocks/fanpilot/releases/download/v1.0.1/fanpilot-1.0.1-1.noarch.rpm">.rpm</a> (Fedora) ·
-        <a href="https://github.com/grumpybollocks/fanpilot/archive/refs/tags/v1.0.1.tar.gz">source</a> ·
-        <a href="https://github.com/grumpybollocks/fanpilot/releases/download/v1.0.1/SHA256SUMS">SHA256SUMS</a></p>
+      <p><a class="btn primary" href="https://github.com/grumpybollocks/fanpilot/releases/latest">⬇ FanPilot 1.0.2</a></p>
+      <p><a href="https://github.com/grumpybollocks/fanpilot/releases/download/v1.0.2/fanpilot_1.0.2_all.deb">.deb</a> (Debian/Ubuntu) ·
+        <a href="https://github.com/grumpybollocks/fanpilot/releases/download/v1.0.2/fanpilot-1.0.2-1.noarch.rpm">.rpm</a> (Fedora) ·
+        <a href="https://github.com/grumpybollocks/fanpilot/archive/refs/tags/v1.0.2.tar.gz">source</a> ·
+        <a href="https://github.com/grumpybollocks/fanpilot/releases/download/v1.0.2/SHA256SUMS">SHA256SUMS</a></p>
     </div></div>
     <div class="step"><div>
       <h4>Debian 13+, Ubuntu 24.10+</h4>
-      <pre>wget https://github.com/grumpybollocks/fanpilot/releases/download/v1.0.1/fanpilot_1.0.1_all.deb
-sudo apt install ./fanpilot_1.0.1_all.deb    <span class="c"># also installs PySide6 for the app</span>
+      <pre>wget https://github.com/grumpybollocks/fanpilot/releases/download/v1.0.2/fanpilot_1.0.2_all.deb
+sudo apt install ./fanpilot_1.0.2_all.deb    <span class="c"># also installs PySide6 for the app</span>
 sudo usermod -aG fanpilot $USER              <span class="c"># lets you change settings; log out and in once</span>
 sudo systemctl enable --now fanpilotd        <span class="c"># start now and at every boot</span></pre>
     </div></div>
     <div class="step"><div>
       <h4>Fedora 43+</h4>
-      <pre>sudo dnf install https://github.com/grumpybollocks/fanpilot/releases/download/v1.0.1/fanpilot-1.0.1-1.noarch.rpm
+      <pre>sudo dnf install https://github.com/grumpybollocks/fanpilot/releases/download/v1.0.2/fanpilot-1.0.2-1.noarch.rpm
 sudo usermod -aG fanpilot $USER              <span class="c"># then log out and in once</span>
 sudo systemctl enable --now fanpilotd</pre>
     </div></div>
@@ -330,7 +330,7 @@ fanpilotctl import my-fans.json</pre>
 <section id="verified"><div class="wrap">
   <h2>Verified on the reference machine</h2>
   <p class="sub">Gigabyte B550M AORUS ELITE (ITE IT8688E fan chip) with an AMD Radeon RX 9060 XT. The current version is
-    1.0.1; each result lists the version it was measured with. The self-test repeats the core checks on any PC.</p>
+    1.0.2; each result lists the version it was measured with. The self-test repeats the core checks on any PC.</p>
   <table>
     <tr><th>Check</th><th>Result</th><th>Version · notes</th></tr>
     <tr><td>Fan chip</td><td class="ok">IT8688E</td><td>≤ 0.2.2 · the kernel's built-in driver can't run it; the DKMS driver was built on kernel 7.2.9</td></tr>

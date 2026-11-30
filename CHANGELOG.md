@@ -24,6 +24,21 @@
 * **More drivers:** RAM module temperatures (`jc42`, `spd5118`) in the Memory group; `drivetemp` drives and
   Intel chipset (`pch_*`) sensors get plain names.
 
+## 1.0.2
+
+* **Emergency messages say only what is true:** they name the readings that exist (no more "GPU None °C"), and on
+  a PC with no fan FanPilot can control (a laptop) a hot or unreadable CPU is one info line that says so, instead
+  of a warning (and a tray pop-up each time) claiming "all board fans 100 %". The window's banner likewise.
+  Found on a laptop: 13 such warnings in an hour of load.
+* Deleting a built-in profile says it is built in. `fanpilotctl calibrate` usage in the README: a fan id or `--stop`.
+* **Laptops are recognised** (DMI chassis type portable/laptop/notebook/convertible/...): the self-test no
+  longer reports the missing fan chip as a failure, and the window, `fanpilotctl status`, the service log and
+  the hints say plainly that the laptop's own controller runs its fans and FanPilot shows readings only. Before,
+  a laptop was told to run `sensors-detect` (and an ASUS, Gigabyte or MSI laptop got desktop driver advice).
+  `fanpilotctl report` now includes the chassis type. Found on a Lenovo V15 G4 IRU (test machine added).
+* On a PC with no controllable fan, the (greyed) fan settings no longer show a choice without a name: it
+  reads *Automatic*.
+
 ## 1.0.1
 
 * **Emergency mode covers the graphics card too:** above a CPU or GPU emergency limit, an AMD RX 7000/9000

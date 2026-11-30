@@ -27,6 +27,12 @@ CONTROL_CHIP_RE = re.compile(
     # other Fintek/Winbond chips have their own drivers with different semantics and stay read-only
     r"|f71808[ae]|f71858fg|f71862fg|f71868a|f71869a?|f71882fg|f71889(?:fg|ed|a)|f8000|f81768d|f81865f|f81866a"
     r"|w83627(?:ehf|dhg|uhg)|w83667hg)$")
+# DMI chassis types of portable PCs (SMBIOS DSP0134 "System Enclosure Type"): 8 Portable, 9 Laptop, 10 Notebook,
+# 11 Hand Held, 14 Sub Notebook, 30 Tablet, 31 Convertible, 32 Detachable. Their fans are run by the machine's own
+# embedded controller, which FanPilot only reads.
+LAPTOP_CHASSIS = {8, 9, 10, 11, 14, 30, 31, 32}
+LAPTOP_HINT = ("This is a laptop: its own controller runs the fans, so FanPilot shows temperatures and readings "
+               "only. For laptop fan control see thinkfan (ThinkPad) or nbfc-linux.")
 IT87_SIV_RE = re.compile(r"^(it8\d{3})_[0-9a-fA-F]{8}$")   # some it87 builds append the chip's SIV
 BOARD_CHIP_RE = CONTROL_CHIP_RE                   # kept for older imports
 
@@ -263,6 +269,14 @@ class Hardware:
     pump_fans: set[str] = field(default_factory=set)         # pump headers: always protected
     fan_inputs: dict[str, tuple[str, str]] = field(default_factory=dict)  # read-only fans: id -> (label, path)
 
+    @property
+    def laptop(self) -> bool:
+        """DMI says portable (LAPTOP_CHASSIS). Unknown or unreadable chassis type: not a laptop."""
+        try:
+            return int(self.dmi.get("chassis_type", "")) in LAPTOP_CHASSIS
+        except ValueError:
+            return False
+
     def default_cpu_sensor(self) -> str | None:
         """AMD: Tdie if the chip reports an offset, else Tctl (real on Zen 2+); Intel: package."""
         by_label = {s.label: sid for sid, s in self.sensors.items()}
@@ -299,7 +313,7 @@ def _chip_base(name: str) -> tuple[str, bool]:
 
 def _dmi(root: str) -> dict[str, str]:
     out = {}
-    for k in ("board_vendor", "board_name", "sys_vendor", "product_name"):
+    for k in ("board_vendor", "board_name", "sys_vendor", "product_name", "chassis_type"):
         v = _read(os.path.join(root, "sys/class/dmi/id", k))
         if v is not None:
             out[k] = v.strip()
@@ -491,6 +505,8 @@ def _board_diagnose(hw: Hardware, root: str = "/") -> list[str]:
     kernel parameters (acpi_enforce_resources=lax can break booting, so it is never suggested silently)."""
     if hw.board_chips:
         return []
+    if hw.laptop:           # desktop advice (drivers, sensors-detect, modprobe) does not apply
+        return [LAPTOP_HINT]
     hints = []
     plat = os.path.join(root, "sys/bus/platform/devices")
     try:

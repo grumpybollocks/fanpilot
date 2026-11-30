@@ -1,6 +1,6 @@
 # Maintainer: grumpybollocks <grumpybollocks@users.noreply.github.com>
 pkgname=fanpilot
-pkgver=1.0.1
+pkgver=1.0.2
 pkgrel=1
 pkgdesc="Safe fan control for Linux desktops: motherboard (hwmon) and graphics card fans, HWiNFO-style sensors"
 arch=('any')
@@ -12,7 +12,7 @@ optdepends=('pyside6: the desktop app (tray, curves, sensors)'
             'dkms: the out-of-tree it87 driver some ITE boards need (fanpilot-install-driver)')
 install=fanpilot.install
 source=("$pkgname-$pkgver.tar.gz::$url/archive/refs/tags/v$pkgver.tar.gz")
-sha256sums=('SKIP')   # replaced by the real checksum when the v$pkgver release exists (updpkgsums)
+sha256sums=('48419b1b69cab23f974375cedf2f08c38b3992f87232d9312d74bdbc2b5e05f9')
 
 # The code goes to /usr/lib/fanpilot with small launchers in /usr/bin, NOT into python3.X/site-packages:
 # a fan controller's restore step (ExecStopPost) must keep working after a Python update even if this

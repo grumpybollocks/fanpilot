@@ -1,0 +1,371 @@
+{
+ "cmdline": [],
+ "cpu": "13th Gen Intel(R) Core(TM) i5-13420H",
+ "date": "2026-11-29",
+ "dmi": {
+  "bios_version": "MCCN31WW",
+  "board_name": "LNVNB161216",
+  "board_vendor": "LENOVO",
+  "board_version": "NO DPK",
+  "chassis_type": "10",
+  "product_name": "83A1",
+  "sys_vendor": "LENOVO"
+ },
+ "drm": [
+  {
+   "attrs": {
+    "device": "0xa7a8\n",
+    "subsystem_device": "0x3f95\n",
+    "subsystem_vendor": "0x17aa\n",
+    "vendor": "0x8086\n"
+   },
+   "card": "card1",
+   "device": "0000:00:02.0",
+   "driver": "i915"
+  }
+ ],
+ "fanpilot_report": 1,
+ "hwmon": [
+  {
+   "attrs": {
+    "name": {
+     "v": "ADP0\n",
+     "w": false
+    }
+   },
+   "device": "ADP0",
+   "dir": "hwmon0",
+   "driver": null
+  },
+  {
+   "attrs": {
+    "name": {
+     "v": "acpitz\n",
+     "w": false
+    },
+    "temp1_input": {
+     "v": "27800\n",
+     "w": false
+    }
+   },
+   "device": "thermal_zone0",
+   "dir": "hwmon1",
+   "driver": null
+  },
+  {
+   "attrs": {
+    "in0_input": {
+     "v": "8586\n",
+     "w": false
+    },
+    "name": {
+     "v": "BAT0\n",
+     "w": false
+    },
+    "power1_input": {
+     "v": "0\n",
+     "w": false
+    }
+   },
+   "device": "BAT0",
+   "dir": "hwmon2",
+   "driver": null
+  },
+  {
+   "attrs": {
+    "name": {
+     "v": "nvme\n",
+     "w": false
+    },
+    "temp1_alarm": {
+     "v": "0\n",
+     "w": false
+    },
+    "temp1_crit": {
+     "v": "86850\n",
+     "w": false
+    },
+    "temp1_input": {
+     "v": "33850\n",
+     "w": false
+    },
+    "temp1_label": {
+     "v": "Composite\n",
+     "w": false
+    },
+    "temp1_max": {
+     "v": "85850\n",
+     "w": true
+    },
+    "temp1_min": {
+     "v": "-150\n",
+     "w": true
+    },
+    "temp2_input": {
+     "v": "35850\n",
+     "w": false
+    },
+    "temp2_label": {
+     "v": "Sensor 1\n",
+     "w": false
+    },
+    "temp2_max": {
+     "v": "65261850\n",
+     "w": true
+    },
+    "temp2_min": {
+     "v": "-273150\n",
+     "w": true
+    },
+    "temp3_input": {
+     "v": "33850\n",
+     "w": false
+    },
+    "temp3_label": {
+     "v": "Sensor 2\n",
+     "w": false
+    },
+    "temp3_max": {
+     "v": "65261850\n",
+     "w": true
+    },
+    "temp3_min": {
+     "v": "-273150\n",
+     "w": true
+    }
+   },
+   "device": "nvme0",
+   "dir": "hwmon3",
+   "driver": null
+  },
+  {
+   "attrs": {
+    "name": {
+     "v": "coretemp\n",
+     "w": false
+    },
+    "temp10_crit": {
+     "v": "100000\n",
+     "w": false
+    },
+    "temp10_crit_alarm": {
+     "v": "0\n",
+     "w": false
+    },
+    "temp10_input": {
+     "v": "40000\n",
+     "w": false
+    },
+    "temp10_label": {
+     "v": "Core 8\n",
+     "w": false
+    },
+    "temp10_max": {
+     "v": "100000\n",
+     "w": false
+    },
+    "temp14_crit": {
+     "v": "100000\n",
+     "w": false
+    },
+    "temp14_crit_alarm": {
+     "v": "0\n",
+     "w": false
+    },
+    "temp14_input": {
+     "v": "39000\n",
+     "w": false
+    },
+    "temp14_label": {
+     "v": "Core 12\n",
+     "w": false
+    },
+    "temp14_max": {
+     "v": "100000\n",
+     "w": false
+    },
+    "temp1_crit": {
+     "v": "100000\n",
+     "w": false
+    },
+    "temp1_crit_alarm": {
+     "v": "0\n",
+     "w": false
+    },
+    "temp1_input": {
+     "v": "44000\n",
+     "w": false
+    },
+    "temp1_label": {
+     "v": "Package id 0\n",
+     "w": false
+    },
+    "temp1_max": {
+     "v": "100000\n",
+     "w": false
+    },
+    "temp22_crit": {
+     "v": "100000\n",
+     "w": false
+    },
+    "temp22_crit_alarm": {
+     "v": "0\n",
+     "w": false
+    },
+    "temp22_input": {
+     "v": "43000\n",
+     "w": false
+    },
+    "temp22_label": {
+     "v": "Core 20\n",
+     "w": false
+    },
+    "temp22_max": {
+     "v": "100000\n",
+     "w": false
+    },
+    "temp23_crit": {
+     "v": "100000\n",
+     "w": false
+    },
+    "temp23_crit_alarm": {
+     "v": "0\n",
+     "w": false
+    },
+    "temp23_input": {
+     "v": "43000\n",
+     "w": false
+    },
+    "temp23_label": {
+     "v": "Core 21\n",
+     "w": false
+    },
+    "temp23_max": {
+     "v": "100000\n",
+     "w": false
+    },
+    "temp24_crit": {
+     "v": "100000\n",
+     "w": false
+    },
+    "temp24_crit_alarm": {
+     "v": "0\n",
+     "w": false
+    },
+    "temp24_input": {
+     "v": "43000\n",
+     "w": false
+    },
+    "temp24_label": {
+     "v": "Core 22\n",
+     "w": false
+    },
+    "temp24_max": {
+     "v": "100000\n",
+     "w": false
+    },
+    "temp25_crit": {
+     "v": "100000\n",
+     "w": false
+    },
+    "temp25_crit_alarm": {
+     "v": "0\n",
+     "w": false
+    },
+    "temp25_input": {
+     "v": "43000\n",
+     "w": false
+    },
+    "temp25_label": {
+     "v": "Core 23\n",
+     "w": false
+    },
+    "temp25_max": {
+     "v": "100000\n",
+     "w": false
+    },
+    "temp2_crit": {
+     "v": "100000\n",
+     "w": false
+    },
+    "temp2_crit_alarm": {
+     "v": "0\n",
+     "w": false
+    },
+    "temp2_input": {
+     "v": "39000\n",
+     "w": false
+    },
+    "temp2_label": {
+     "v": "Core 0\n",
+     "w": false
+    },
+    "temp2_max": {
+     "v": "100000\n",
+     "w": false
+    },
+    "temp6_crit": {
+     "v": "100000\n",
+     "w": false
+    },
+    "temp6_crit_alarm": {
+     "v": "0\n",
+     "w": false
+    },
+    "temp6_input": {
+     "v": "40000\n",
+     "w": false
+    },
+    "temp6_label": {
+     "v": "Core 4\n",
+     "w": false
+    },
+    "temp6_max": {
+     "v": "100000\n",
+     "w": false
+    }
+   },
+   "device": "coretemp.0",
+   "dir": "hwmon4",
+   "driver": null
+  },
+  {
+   "attrs": {
+    "curr1_input": {
+     "v": "0\n",
+     "w": false
+    },
+    "curr1_max": {
+     "v": "0\n",
+     "w": false
+    },
+    "in0_input": {
+     "v": "0\n",
+     "w": false
+    },
+    "in0_max": {
+     "v": "0\n",
+     "w": false
+    },
+    "in0_min": {
+     "v": "0\n",
+     "w": false
+    },
+    "name": {
+     "v": "ucsi_source_psy_USBC000:001\n",
+     "w": false
+    }
+   },
+   "device": "ucsi-source-psy-USBC000:001",
+   "dir": "hwmon5",
+   "driver": null
+  }
+ ],
+ "kernel": "7.3.4-3-MANJARO",
+ "modules": [
+  "coretemp",
+  "xe",
+  "i915"
+ ],
+ "platform": []
+}
