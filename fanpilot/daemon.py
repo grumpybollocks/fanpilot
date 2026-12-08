@@ -34,6 +34,7 @@ CRIT_RELEASE = 5.0        # [S4] critical override releases this far below the l
 RECLAIM_LIMIT = 5         # [S6] reclaims within RECLAIM_WINDOW -> give up, back to auto
 RECLAIM_WINDOW = 60.0
 GPU_VERIFY_EVERY = 30.0
+MAX_REQUEST = 256 << 10  # one socket request line; the largest real one (set_config) is ~10 KiB
 RESCAN_EVERY = 10.0       # look again for hardware that is missing (late driver, module reload)
 # Drive temperatures: every read is a real command to the drive (NVMe: a SMART log page, measured 0.6-7 ms
 # each; SATA drivetemp: an SCT/SMART command). They change over minutes, so they are read every 10 s and the
@@ -425,7 +426,13 @@ class Daemon:
         except (cfgmod.ConfigError, ValueError) as e:
             # [S8] a broken config must not stop the daemon: run everything on Auto
             self.cfg = cfgmod.validate({})
-            self.event("error", f"Config file invalid, using Auto for all fans: {e}")
+            kept = f"{config_path}.broken-{time.strftime('%Y%m%d-%H%M%S')}"
+            try:        # the next save would overwrite it: keep the user's profiles, curves and names
+                os.replace(config_path, kept)
+            except OSError:
+                kept = None
+            self.event("error", f"Config file invalid, using Auto for all fans: {e}"
+                                + (f" (the old file is kept as {kept})" if kept else ""))
         self.states: dict[str, FanState] = collections.defaultdict(FanState)
         self.fail_counts: dict[str, int] = collections.defaultdict(int)
         self.reclaims: dict[str, collections.deque] = collections.defaultdict(collections.deque)
@@ -1525,8 +1532,12 @@ class Daemon:
 
             def _serve(self, uid):
                 for _ in range(1000):
-                    line = self.rfile.readline(1 << 20)
+                    req = out = None      # an idle connection must not hold its last request in memory
+                    line = self.rfile.readline(MAX_REQUEST)
                     if not line:
+                        return
+                    if len(line) >= MAX_REQUEST and not line.endswith(b"\n"):
+                        self.wfile.write(b'{"ok": false, "error": "request too long"}\n')
                         return
                     try:
                         req = json.loads(line)

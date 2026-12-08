@@ -15,6 +15,32 @@ from test_daemon import Base  # noqa: E402
 
 
 class ReviewFixes(Base):
+    def test_an_invalid_config_is_kept_before_it_is_overwritten(self):
+        d = self.daemon({"profiles": {"Night": {"it8688/pwm2": {"mode": "fixed", "fixed": 30}}},
+                         "fans": {"it8688/pwm3": {"mode": "fixed", "fixed": 101}}})   # one typo: 101 %
+        self.assertTrue(d.handle({"cmd": "rename", "id": "it8688/pwm1", "name": "CPU"}, 0)["ok"])
+        folder = os.path.dirname(self.cfg_path)
+        kept = [f for f in os.listdir(folder) if ".broken-" in f]
+        self.assertEqual(len(kept), 1)
+        with open(os.path.join(folder, kept[0])) as f:
+            self.assertIn("Night", json.load(f)["profiles"])          # the user's file survives the save
+
+    def test_an_overlong_request_is_refused(self):
+        import socket
+        d = self.daemon()
+        srv = d.serve()
+        try:
+            s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
+            s.settimeout(5)
+            s.connect(d.socket_path)
+            s.sendall(b'{"cmd": "hello", "x": "' + b"a" * dmod.MAX_REQUEST + b'"}\n')
+            with s.makefile() as f:
+                self.assertEqual(json.loads(f.readline())["error"], "request too long")
+                self.assertEqual(f.readline(), "")                     # and the connection is closed
+            s.close()
+        finally:
+            srv.shutdown()
+
     def test_failed_restore_save_blocks_takeover(self):
         d = self.daemon({"fans": {"it8688/pwm2": {"mode": "fixed", "fixed": 30}}})
         with mock.patch.object(dmod, "_atomic_json", side_effect=OSError(28, "No space left")):
